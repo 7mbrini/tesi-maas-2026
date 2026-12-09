@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>TFormMain</class>
+ <widget class="QMainWindow" name="TFormMain">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>868</width>
+    <height>526</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Bari Sustainable Mobility</string>
+  </property>
+  <widget class="QWidget" name="centralwidget"/>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>868</width>
+     <height>26</height>
+    </rect>
+   </property>
+   <widget class="QMenu" name="menu_File">
+    <property name="title">
+     <string>&amp;File</string>
+    </property>
+    <addaction name="action_File_Exit"/>
+   </widget>
+   <widget class="QMenu" name="menu_Views">
+    <property name="title">
+     <string>&amp;Views</string>
+    </property>
+    <addaction name="action_Views_Maas"/>
+    <addaction name="action_Views_3DViewer"/>
+    <addaction name="action_Views_InfoWidget"/>
+   </widget>
+   <widget class="QMenu" name="menu_Help">
+    <property name="title">
+     <string>&amp;Help</string>
+    </property>
+    <addaction name="action_Help_About"/>
+   </widget>
+   <addaction name="menu_File"/>
+   <addaction name="menu_Views"/>
+   <addaction name="menu_Help"/>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+  <action name="action_File_Exit">
+   <property name="text">
+    <string>&amp;Exit</string>
+   </property>
+  </action>
+  <action name="action_Tools_Maas">
+   <property name="text">
+    <string>MaaS</string>
+   </property>
+  </action>
+  <action name="action_Views_MapViewer">
+   <property name="text">
+    <string>Map Viewer</string>
+   </property>
+  </action>
+  <action name="action_Views_3DViewer">
+   <property name="text">
+    <string>3&amp;D Viewer</string>
+   </property>
+  </action>
+  <action name="action_Help_About">
+   <property name="text">
+    <string>&amp;About</string>
+   </property>
+  </action>
+  <action name="action_Window_Tiles">
+   <property name="text">
+    <string>Tiles</string>
+   </property>
+  </action>
+  <action name="action_Window_Overlapped">
+   <property name="text">
+    <string>Overlapped</string>
+   </property>
+  </action>
+  <action name="action_Views_Maas">
+   <property name="text">
+    <string>MAAS</string>
+   </property>
+  </action>
+  <action name="action_Views_InfoWidget">
+   <property name="text">
+    <string>Info Widget</string>
+   </property>
+  </action>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

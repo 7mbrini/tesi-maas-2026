@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>TFormTest</class>
+ <widget class="QWidget" name="TFormTest">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>400</width>
+    <height>400</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Test Form</string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <property name="spacing">
+    <number>0</number>
+   </property>
+   <property name="leftMargin">
+    <number>0</number>
+   </property>
+   <property name="rightMargin">
+    <number>0</number>
+   </property>
+   <item>
+    <widget class="QTabWidget" name="tabWidget">
+     <property name="currentIndex">
+      <number>0</number>
+     </property>
+     <widget class="QWidget" name="tab_2">
+      <attribute name="title">
+       <string>3D Viewer</string>
+      </attribute>
+      <widget class="QPushButton" name="pushButton_DrawSpheres">
+       <property name="geometry">
+        <rect>
+         <x>32</x>
+         <y>40</y>
+         <width>150</width>
+         <height>28</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>Draw Spheres</string>
+       </property>
+      </widget>
+      <widget class="QPushButton" name="pushButton_ClearAll">
+       <property name="geometry">
+        <rect>
+         <x>32</x>
+         <y>216</y>
+         <width>313</width>
+         <height>28</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>Clear All</string>
+       </property>
+      </widget>
+      <widget class="QPushButton" name="pushButton_DrawCones">
+       <property name="geometry">
+        <rect>
+         <x>192</x>
+         <y>40</y>
+         <width>150</width>
+         <height>28</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>Draw Cones</string>
+       </property>
+      </widget>
+      <widget class="QPushButton" name="pushButton_LoadDem">
+       <property name="geometry">
+        <rect>
+         <x>32</x>
+         <y>168</y>
+         <width>150</width>
+         <height>28</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>Load DEM</string>
+       </property>
+      </widget>
+      <widget class="QPushButton" name="pushButton_DrawShapes">
+       <property name="geometry">
+        <rect>
+         <x>32</x>
+         <y>72</y>
+         <width>150</width>
+         <height>28</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>Draw Shapes</string>
+       </property>
+      </widget>
+      <widget class="QPushButton" name="pushButton_GetCameraInfo">
+       <property name="geometry">
+        <rect>
+         <x>32</x>
+         <y>272</y>
+         <width>150</width>
+         <height>28</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>Get Camera Info</string>
+       </property>
+      </widget>
+      <widget class="QPushButton" name="pushButton_DrawJson">
+       <property name="geometry">
+        <rect>
+         <x>32</x>
+         <y>104</y>
+         <width>150</width>
+         <height>28</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>Draw JSON</string>
+       </property>
+      </widget>
+      <widget class="QPushButton" name="pushButton_DrawGeoJson">
+       <property name="geometry">
+        <rect>
+         <x>32</x>
+         <y>136</y>
+         <width>150</width>
+         <height>28</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>Draw GeoJSON</string>
+       </property>
+      </widget>
+      <widget class="QPushButton" name="pushButton_DrawMarkers">
+       <property name="geometry">
+        <rect>
+         <x>192</x>
+         <y>104</y>
+         <width>150</width>
+         <height>28</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>Draw Markers</string>
+       </property>
+      </widget>
+      <widget class="QPushButton" name="pushButton_DrawLabels">
+       <property name="geometry">
+        <rect>
+         <x>192</x>
+         <y>72</y>
+         <width>150</width>
+         <height>28</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>Draw Labels</string>
+       </property>
+      </widget>
+      <widget class="QPushButton" name="pushButton_DrawPinnedMarkers">
+       <property name="geometry">
+        <rect>
+         <x>192</x>
+         <y>136</y>
+         <width>150</width>
+         <height>28</height>
+        </rect>
+       </property>
+       <property name="text">
+        <string>Draw Pinned Markers</string>
+       </property>
+      </widget>
+     </widget>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
