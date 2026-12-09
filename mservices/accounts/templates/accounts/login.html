@@ -1,0 +1,49 @@
+﻿{# Copyright (c) 2026 Francesco Settembrini #}
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %} {{TENANT_TITLE}} | Login {% endblock title %}
+
+{% block extra_head %}
+    <link rel="stylesheet" href="{% static 'accounts/css/style.css' %}?v=3">
+{% endblock extra_head %}
+
+{% block content %}
+<div class="container-fluid p-0">
+
+    <header class="hero-minimal text-center mb-3">
+        <div class="container">
+            <h1 class="page-title mb-0">Login</h1>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <!-- BOX LOGIN -->
+        <div class="auth-box shadow-sm">
+            <h2 class="h5 fw-bold text-center mb-4 text-uppercase text-muted" style="letter-spacing: 1px;">Access Your Account</h2>
+
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    {{ form.as_p }}
+                </div>
+
+                <div class="mt-4">
+                    <button type="submit" class="btn-action-submit shadow-sm">
+                        Log In
+                    </button>
+                </div>
+            </form>
+
+            <div class="text-center mt-4 border-top pt-3">
+                <p class="small text-muted mb-0">
+                    Don't have an account? <a href="/accounts/register/" class="text-success fw-bold text-decoration-none">Register here</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

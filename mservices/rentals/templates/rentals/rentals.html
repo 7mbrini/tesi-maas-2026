@@ -1,0 +1,100 @@
+﻿{# Copyright (c) 2026 Francesco Settembrini #}
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %} {{TENANT_TITLE}} | Rentals {% endblock title %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'rentals/css/style.css' %}">
+{% endblock extra_head %}
+
+{% block content %}
+<div class="container-fluid p-0">
+
+    <header class="hero-minimal mb-0">
+        <div class="container d-flex align-items-center justify-content-between text-start gap-4">
+            <!-- Titolo grande a sinistra -->
+            <h1 class="page-title mb-0 fs-1 fw-bold text-nowrap">Rent a Vehicle</h1>
+            <p class="header-sub mb-0 d-none d-md-block fs-3 fw-medium text-dark text-start flex-grow-1 ps-5 ms-4 lh-sm">
+                <i class="bi bi-geo-alt text-success me-1"></i>
+                Click on the vehicle icon to select it<br>
+            </p>
+        </div>
+    </header>
+
+    <div class="row m-0 p-0 main-row-container shadow-sm mb-1 border-bottom">
+
+        <!-- Colonna Sinistra (Setup per la Ricerca) -->
+        <div class="col-md-4 p-0 left-col-bg">
+            <div class="p-3">
+                <h5 class="h5 fw-bold mb-3 text-uppercase text-success text-center" style="letter-spacing: 1px;">Select Your Vehicle</h5>
+
+                {% if error %}
+                    <div class="alert alert-danger p-2 small" style="font-size: 0.75rem;">{{ error }}</div>
+                {% endif %}
+
+                <!-- Form  -->
+                <form method="post" id="mainForm" class="small" action="{% url 'rentals' %}">
+
+                    {% csrf_token %}
+                    <div class="mb-3 custom-as-p-form">
+                        {{ form.as_p }}
+                    </div>
+
+                    <!-- Campi invisibili per salvare la posizione dell'utente  -->
+                    <input type="hidden" name="hidden_decimal_lat" id="id_hidden_decimal_lat" value="41.12">
+                    <input type="hidden" name="hidden_decimal_lon" id="id_hidden_decimal_lon" value="16.87">
+
+                    <!-- Campi invisibili per salvare la configurazione della mappa -->
+                    <input type="hidden" id="id_map_zoom" name="map_zoom" value="{{ request.POST.map_zoom|default:'' }}">
+                    <input type="hidden" id="id_map_center" name="map_center" value="{{ request.POST.map_center|default:'' }}">
+
+                    <button type="submit" class="btn btn-dark w-100 btn-sm py-2 fw-bold">
+                        Check Availability
+                    </button>
+                </form>
+
+                <!-- Risultati della ricerca -->
+                <div class="result_list mt-3 text-center">
+                    {% if selVehicles != None %}
+
+                        {{ selVehicles|json_script:"json-selVehicles" }}
+                        {{ userPos|json_script:"json-userPos" }}
+
+                         <h3 class="fw-bold mb-3 text-success text-center lh-sm" style="font-size: 1.6rem;">
+                            {% if selVehicles|length > 1 %}
+                                {{ selVehicles|length }} vehicles nearby
+                            {% elif selVehicles|length == 1 %}
+                                {{ selVehicles|length }} vehicle nearby
+                            {% endif %}
+                        </h3>
+
+                        <!-- CONTENITORE DINAMICO ESTESO FINO AL MARGINE INFERIORE DELLA PAGINA -->
+                        <div id="vehicle-detail-scroll-panel" class="vehicle-results-container border" style="display: block !important; height: calc(100vh - 460px) !important; max-height: calc(100vh - 460px) !important; overflow-y: auto !important; overflow-x: hidden !important;">
+                            <!-- La card dinamica del JavaScript verrà iniettata qui dentro -->
+                        </div>
+
+                        {% if selVehicles|length == 0 %}
+                            <div class="alert alert-warning mt-3 p-2 small fw-medium" style="font-size: 1.0rem;">
+                                No vehicles found within the search radius. Try changing filters or position.
+                            </div>
+                        {% endif %}
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Colonna Destra (Mappa Leaflet) -->
+        <div class="col-md-8 p-0 bg-light">
+            <div id="mapId"></div>
+        </div>
+
+    </div>
+</div>
+{% endblock content %}
+
+{% block extra_js %}
+{{ TENANT_NAME|json_script:"json-tenantName" }}
+<script src="{% static 'rentals/js/script.js' %}"></script>
+{% endblock extra_js %}

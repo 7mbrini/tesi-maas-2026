@@ -1,0 +1,57 @@
+﻿{# Copyright (c) 2026 Francesco Settembrini #}
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %} {{TENANT_TITLE}} | Home {% endblock title %}
+
+{% block extra_head %}
+    <link rel="stylesheet" href="{% static 'main/css/home.css' %}">
+{% endblock extra_head %}
+
+{% block content %}
+
+<!-- Main Carousel container (Bootstrap) -->
+<div class="container-fluid p-0 m-0" style="margin-top: -4px !important;">
+<div id="carousel" class="carousel slide p-0 m-0" data-bs-ride="carousel" data-bs-pause="false" style="max-height: calc(100vh - 158px); overflow: hidden;">
+
+    <!-- 1. Indicators (the dots at the bottom) -->
+    <div class="carousel-indicators">
+        {% for item in carousel_items %}
+            <button type="button"
+                    data-bs-target="#carousel"
+                    data-bs-slide-to="{{ forloop.counter0 }}"
+                    {% if forloop.first %}class="active" aria-current="true"{% endif %}
+                    aria-label="Slide {{ forloop.counter }}">
+            </button>
+        {% endfor %}
+    </div>
+
+    <!-- 2. The Slides (Images/Content) -->
+    <div class="carousel-inner">
+        {% for item in carousel_items %}
+        <div class="carousel-item {% if forloop.first %}active{% endif %}">
+            {# L'URL viene stampato direttamente perché è già pre-elaborato dalla view #}
+            <img src="{{ item.image_url }}" class="d-block w-100 object-fit-cover align-bottom" alt="Homepage Image {{ forloop.counter }}" style="height: calc(100vh - 158px);">
+
+            <div class="carousel-caption d-none d-md-block">
+                <h5>{{ item.caption }}</h5>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- 3. Controls (Previous/Next Arrows) -->
+    <button class="carousel-control-prev" type="button" data-bs-target="#carousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+    </button>
+
+</div>
+</div>
+
+{% endblock content %}

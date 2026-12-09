@@ -1,0 +1,51 @@
+﻿{# Copyright (c) 2026 Francesco Settembrini #}
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %} {{TENANT_TITLE}} | Edit Vehicle {% endblock %}
+
+{% block content %}
+
+<div class="container m-2 p-5">
+    <h1>Edit Vehicle: {{ vehicle.license_plate }}</h1>
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="row">
+
+            <div class="col-md-6">
+                {{ form.as_p }}
+                <div class="mt-3">
+                    <button type="submit" class="btn btn-primary me-2">Update Vehicle</button>
+                    <a href="javascript:history.back()" class="btn btn-secondary">Cancel</a>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="vehicled p-4 shadow-sm">
+                <h4>Image</h4>
+                    {% if vehicle.image.url != None %}
+                        <img src="{{ vehicle.image.url }}" alt="no image">
+                    {% endif %}
+                </div>
+            </div>
+
+        </div>
+    </form>
+</div>
+
+{% endblock content %}
+
+{% block extra_js %}
+    <script src="{% static 'vehicles/js/script.js' %}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeLeafletMap(
+                {{ vehicle.location.y }},
+                {{ vehicle.location.x }},
+                "{{ vehicle.license_plate|escapejs }}"
+            );
+        });
+    </script>
+
+{% endblock extra_js %}

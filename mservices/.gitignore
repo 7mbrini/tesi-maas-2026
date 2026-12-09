@@ -1,0 +1,35 @@
+# Cache Python
+**/__pycache__/
+*.py[cod]
+*$py.class
+
+# Ambienti Virtuali e Variabili d'Ambiente
+venv/
+env/
+.venv/
+ENV/
+.env
+*.env
+
+# Base di Dati e Dump
+*.sqlite3*
+*.sql
+
+# IDE e File di Sistema (Windows/macOS)
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+
+# Script di Automazione ed Eccezioni
+*.sh
+*.ps1
+!start_project.sh
+!start_project.ps1
+!stop_project.sh
+!stop_project.ps1
+
+# Dump compressi e cartelle script
+*.sql.gz
+scripts/
+!rentalcars_demo.sql.gz

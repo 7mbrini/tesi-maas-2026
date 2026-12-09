@@ -1,0 +1,81 @@
+﻿{# Copyright (c) 2026 Francesco Settembrini #}
+
+{% extends 'base.html' %}
+
+{% block title %} {{TENANT_TITLE}} | Initiate Payment {% endblock title %}
+
+{% block content %}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+
+                    <div class="text-center mb-4">
+                        <h3 class="text-muted fw-light">You selected the vehicle<br>with license plate</h3>
+                        <h1 class="display-4 fw-bold text-primary">{{ vehicle_plate }}</h1>
+                    </div>
+
+                    <form method="post" class="needs-validation" id="paymentForm">
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+                            {% for field in form %}
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">{{ field.label }}</label>
+                                    <div class="input-group">
+                                        {{ field }}
+                                    </div>
+                                    {% if field.help_text %}
+                                        <div class="form-text">{{ field.help_text }}</div>
+                                    {% endif %}
+                                    {% for error in field.errors %}
+                                        <div class="text-danger small">{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="d-grid gap-2 mt-4">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                Proceed to Payment
+                            </button>
+                            <a href="{% url 'rentals' %}" class="btn btn-outline-secondary">
+                                Cancel and Go Back
+                            </a>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock content %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        // Intercettiamo dinamicamente l'input numerico generato dal ciclo del form Django
+        const durationInput = document.querySelector('input[type="number"]');
+
+        if (durationInput) {
+            // Forziamo l'attributo min nativo anche sul client
+            durationInput.setAttribute("min", "5");
+
+            // Controllo ed intercettazione rigida all'uscita dal campo (onblur)
+            durationInput.addEventListener("blur", function () {
+                let currentValue = parseInt(this.value, 10);
+
+                if (isNaN(currentValue) || currentValue < 5) {
+                    alert("Validation Error:\nThe minimum allowable rental duration is 5 <minu></minu>tes.\nYour input has been automatically reset to the minimum threshold.");
+                    this.value = 5;
+                }
+            });
+        }
+    });
+</script>
+{% endblock extra_js %}

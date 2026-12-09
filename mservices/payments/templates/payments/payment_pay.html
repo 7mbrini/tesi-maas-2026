@@ -1,0 +1,132 @@
+﻿{# Copyright (c) 2026 Francesco Settembrini #}
+
+{% extends 'base.html' %}
+
+{% block title %} {{TENANT_TITLE}} | Payments {% endblock title %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <!-- Card Principale -->
+            <div class="vehicled shadow-sm border-0">
+                <div class="vehicled-header bg-primary text-white p-3">
+                    <h2 class="h4 mb-0 text-center">Initiate Payment</h2>
+                </div>
+
+                <div class="vehicled-body p-4">
+                    <!-- Gestione Messaggi (Alert Bootstrap) -->
+                    {% if messages %}
+                    <div class="messages mb-4">
+                        {% for message in messages %}
+                        <div class="alert {% if message.tags == 'error' %}alert-danger{% elif message.tags == 'success' %}alert-success{% else %}alert-info{% endif %} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+
+                    <!-- RIEPILOGO COMPOSIZIONE PREZZO FINALE (READ-ONLY) -->
+                    <div class="mb-4 p-3 bg-white border rounded shadow-sm">
+                        <h6 class="text-uppercase fw-bold text-success mb-3" style="font-size: 0.85rem; letter-spacing: 0.5px;">
+                            <i class="bi bi-info-circle-fill"></i> Rental Summary &amp; Fare Composition
+                        </h6>
+                        <div class="table-responsive small">
+                            <table class="table table-sm table-borderless mb-0" style="font-size: 0.9rem;">
+                                <tbody>
+                                    {% if is_gogreen %}
+                                        {% for v in maas_vehicles %}
+                                        <tr>
+                                            <td class="text-muted py-1"><strong>{{ v.type }}</strong> ({{ v.plate }}) &ndash; {{ v.duration_min }} min:</td>
+                                            <td class="text-end fw-bold py-1 text-dark">&euro;{{ v.price_str }}</td>
+                                        </tr>
+                                        {% endfor %}
+                                        {% for b in maas_buses %}
+                                        <tr>
+                                            <td class="text-muted py-1"><strong>BUS AMTAB</strong> (Linea {{ b.line_str }}):</td>
+                                            <td class="text-end fw-bold py-1 text-dark">&euro;{{ b.price_str }}</td>
+                                        </tr>
+                                        {% endfor %}
+                                        <tr class="border-top">
+                                            <td class="py-2 text-secondary"><i class="bi bi-shield-check text-success me-1"></i> GoGreen MaaS Service Fee:</td>
+                                            <td class="text-end fw-bold py-2 text-dark">&euro;{{ gogreen_fee }}</td>
+                                        </tr>
+                                    {% else %}
+                                        <tr>
+                                            <td class="text-muted py-1">Vehicle License Plate:</td>
+                                            <td class="text-end fw-bold py-1 text-dark">{{ license_plate }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-muted py-1">Estimated Duration:</td>
+                                            <td class="text-end fw-bold py-1 text-dark">{{ duration_minutes }} minutes</td>
+                                        </tr>
+                                        <tr class="border-top">
+                                            <td class="py-2 text-secondary"><i class="bi bi-unlock text-success me-1"></i> Fixed Unlock Fee:</td>
+                                            <td class="text-end fw-bold py-2 text-dark">&euro;{{ unlock_cost }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-1 text-secondary"><i class="bi bi-clock text-primary me-1"></i> Time Running Cost:</td>
+                                            <td class="text-end fw-bold py-1 text-dark">&euro;{{ time_cost }}</td>
+                                        </tr>
+                                    {% endif %}
+                                    <tr class="border-top table-success">
+                                        <td class="py-2 fw-bold text-success">TOTAL TO PAY:</td>
+                                        <td class="text-end fw-bold py-2 text-success fs-5">&euro;{{ form.amount.value }}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <!-- Form per il Pagamento -->
+                    <form action="{% url 'payment_pay' %}" method="post" class="needs-validation">
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+                            {% for field in form %}
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">{{ field.label }}</label>
+                                    {{ field }}
+                                    {% if field.help_text %}
+                                        <div class="form-text">{{ field.help_text }}</div>
+                                    {% endif %}
+                                    {% for error in field.errors %}
+                                        <div class="text-danger small">{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                            {% endfor %}
+                        </div>
+
+                        <!-- Pulsante di Invio -->
+                        <div class="d-grid gap-2 mt-4">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="bi bi-credit-card me-2"></i>Proceed to Pay
+                            </button>
+                            <a href="javascript:history.back()" class="btn btn-link text-muted btn-sm">
+                                Go Back
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <p class="text-center text-muted mt-3 small">
+                <i class="bi bi-lock-fill"></i> Secure encrypted transaction
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- Script per iniettare le classi Bootstrap nei campi Django -->
+<script>
+    document.querySelectorAll('input, select, textarea').forEach(function(el) {
+        if (el.type !== 'checkbox' && el.type !== 'radio') {
+            el.classList.add('form-control');
+        } else {
+            el.classList.add('form-check-input');
+        }
+    });
+</script>
+
+{% endblock content %}

@@ -1,0 +1,104 @@
+﻿{# Copyright (c) 2026 Francesco Settembrini #}
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %} {{TENANT_TITLE}} | Intermodal Routing {% endblock title %}
+
+{% block extra_head %}
+    <link rel="stylesheet" href="{% static 'maas/css/style.css' %}">
+{% endblock extra_head %}
+
+{% block content %}
+<div class="container-fluid p-0">
+    <div class="main-container">
+        <!-- Control Sidebar -->
+        <div class="control-sidebar">
+            <div class="sidebar-header">
+                <h5 class="sidebar-title">GoGreen MaaS</h5>
+                <p class="sidebar-subtitle">Bari Intermodal Orchestrator</p>
+            </div>
+
+            <div class="sidebar-body">
+                <!-- Route Planning Inputs -->
+                <div class="form-section">
+                    <span class="section-label">Route Planning</span>
+
+                    <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+                        <label for="input-from" style="font-weight: bold; min-width: 45px;">From:</label>
+                        <input type="text" id="input-from" class="input-field"
+                               placeholder="Enter origin address (Press Enter)..."
+                               value="Bari, Stazione Centrale" style="margin: 0; flex: 1;">
+                    </div>
+
+                    <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+                        <label for="input-to" style="font-weight: bold; min-width: 45px;">To:</label>
+                        <input type="text" id="input-to" class="input-field"
+                               placeholder="Enter destination address (Press Enter)..."
+                               style="margin: 0; flex: 1;">
+                    </div>
+                </div>
+                <!-- Layer Management -->
+                <div class="layer-panel">
+                    <div class="section-label" style="margin-bottom: 12px;">Active Services</div>
+                    <div class="layer-row" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
+                        <div class="layer-item" style="display: flex; align-items: center; gap: 4px; margin: 0;">
+                            <span class="layer-label">Bus</span>
+                            <input type="checkbox" id="chk-bus" class="layer-checkbox">
+                        </div>
+                        <div class="layer-item" style="display: flex; align-items: center; gap: 4px; margin: 0;">
+                            <span class="layer-label">Car</span>
+                            <input type="checkbox" id="chk-cars" class="layer-checkbox">
+                        </div>
+                        <div class="layer-item" style="display: flex; align-items: center; gap: 4px; margin: 0;">
+                            <span class="layer-label">Bike</span>
+                            <input type="checkbox" id="chk-bikes" class="layer-checkbox">
+                        </div>
+                        <div class="layer-item" style="display: flex; align-items: center; gap: 4px; margin: 0;">
+                            <span class="layer-label">Scooter</span>
+                            <input type="checkbox" id="chk-scooters" class="layer-checkbox">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Button -->
+                <button id="btnFindRoute" class="btn-submit">Find Route</button>
+
+                <!-- Route Details Output Section -->
+                <div id="route-result-panel" style="margin-top: 20px; display: none; border-top: 1px solid #ccc; padding-top: 15px;">
+                    <span class="section-label" style="margin-bottom: 8px; display: block;">Route Details</span>
+                    <textarea id="route-description" class="input-field" rows="5" readonly
+                              style="width: 100%; resize: none; font-size: 13px; background-color: #f9f9f9; padding: 8px; border-radius: 4px; border: 1px solid #ddd; font-family: inherit; margin-bottom: 10px;"></textarea>
+
+                    <button id="btnNarrateRoute" class="btn-submit" style="background-color: #10B981; margin-bottom: 12px;">
+                        Start Narrator
+                    </button>
+                    <!-- Consuntivo Mezzi e Bottone Rent Now -->
+                    <div id="rental-summary-box" style="display: none; background-color: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 12px; margin-top: 8px;">
+                        <span class="section-label" style="color: #0f172a; margin-bottom: 6px; display: block;">Intermodal Rental Summary</span>
+                        <div id="rental-summary-list" style="font-size: 13px; color: #334155; margin-bottom: 10px;"></div>
+                        <div id="rental-summary-total" style="font-weight: bold; font-size: 15px; color: #0f766e; border-top: 1px dashed #cbd5e1; padding-top: 8px; margin-bottom: 10px;"></div>
+
+                        <button id="btnRentNow" class="btn-submit" style="background-color: #0d6efd; width: 100%; font-weight: bold;">
+                            Rent Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Map Viewport -->
+        <div class="map-viewport">
+            <div id="mapId"></div>
+        </div>
+    </div>
+</div>
+{% endblock content %}
+
+{% block extra_js %}
+<script>
+    const CSRF_TOKEN = "{{ csrf_token }}";
+    const GOGREEN_SERVICE_FEE_EUR = 1.50;
+</script>
+<script src="{% static 'maas/js/script.js' %}?v=4"></script>
+{% endblock extra_js %}

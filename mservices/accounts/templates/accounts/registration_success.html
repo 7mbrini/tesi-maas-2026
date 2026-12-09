@@ -1,0 +1,41 @@
+﻿{# Copyright (c) 2026 Francesco Settembrini #}
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %} {{TENANT_TITLE}} | Registration Successful {% endblock title %}
+
+{% block extra_head %}
+    <link rel="stylesheet" href="{% static 'accounts/css/style.css' %}?v=3">
+{% endblock extra_head %}
+
+{% block content %}
+
+<div class="container-fluid p-0">
+
+    <header class="hero-minimal text-center mb-2">
+        <div class="container">
+            <h1 class="page-title mb-0">Success</h1>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- BOX CONFERMA -->
+        <div class="success-box shadow-sm text-center">
+            <i class="bi bi-person-check text-success display-4 d-block mb-3"></i>
+            <h3 class="h5 fw-bold text-dark mb-3">Registration Successful!</h3>
+            <p class="text-secondary small mb-4">
+                Thank you for registering. Your account has been created successfully and you are now part of our electric mobility network.
+            </p>
+
+            <div class="border-top pt-3">
+                <a href="{% url 'login' %}" class="btn-action shadow-sm">
+                    Log In Now
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+

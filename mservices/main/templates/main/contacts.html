@@ -1,0 +1,69 @@
+﻿{# Copyright (c) 2026 Francesco Settembrini #}
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %} {{TENANT_TITLE}} | Contacts {% endblock title %}
+
+{% block extra_head %}
+    <link rel="stylesheet" href="{% static 'main/css/contacts.css' %}">
+{% endblock extra_head %}
+
+{% block content %}
+
+<div class="container-fluid p-0 content-wrapper">
+
+    <header class="hero-minimal mb-3">
+        <div class="container d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center">
+                <h1 class="page-title mb-0">Support & Contact</h1>
+                <span class="header-sub d-none d-sm-inline">Bari Mobility Hub</span>
+            </div>
+            <span class="text-uppercase fw-bold text-muted" style="font-size: 0.65rem;">
+                24/7 Support <i class="bi bi-headset"></i>
+            </span>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <div class="row justify-content-center">
+            <div class="col-12 col-md-8 col-lg-6">
+
+                <!-- CONTACT DETAILS BOX -->
+                <section>
+                    <h2 class="section-h">Contact Us</h2>
+                    <div class="contact-box shadow-sm">
+                        <div class="d-flex mb-3 small">
+                            <i class="bi bi-geo-alt text-success me-3 fs-5"></i>
+                            <div>
+                                <span class="d-block fw-bold text-dark">Office</span>
+                                {{COMPANY_ADDRESS}}
+                            </div>
+                        </div>
+
+                        <div class="d-flex mb-3 small border-top pt-3">
+                            <i class="bi bi-envelope text-success me-3 fs-5"></i>
+                            <div>
+                                <span class="d-block fw-bold text-dark">Email</span>
+                                <a href="mailto:{{TENANT_NAME}}@mail.com" class="contact-link">{{TENANT_NAME}}@mail.com</a>
+                            </div>
+                        </div>
+
+                        <div class="d-flex mb-0 small border-top pt-3">
+                            <i class="bi bi-telephone text-success me-3 fs-5"></i>
+                            <div>
+                                <span class="d-block fw-bold text-dark">Phone & Support</span>
+<!--                                <a href="tel:080123456" class="contact-link">080-123456</a>-->
+                                {{COMPANY_PHONE}}
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+

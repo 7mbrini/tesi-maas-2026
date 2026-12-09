@@ -1,0 +1,59 @@
+services:
+  db:
+    image: pgrouting/pgrouting:16-3.4-3.6.1
+    container_name: rentalcars-demo-db
+    restart: unless-stopped
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./rentalcars_demo.sql.gz:/docker-entrypoint-initdb.d/init.sql.gz
+    environment:
+      - POSTGRES_DB=rentals
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d rentals"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  redis:
+    image: redis:7-alpine
+    container_name: rentalcars-demo-redis
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  web:
+    build: .
+    container_name: rentalcars-demo-web
+    restart: unless-stopped
+    volumes:
+      - .:/app
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      - DB_HOST=rentalcars-demo-db
+      - REDIS_HOST=rentalcars-demo-redis
+      - PYTHONUNBUFFERED=1
+      - DB_NAME=rentals
+      - DB_USER=postgres
+      - DB_PASSWORD=postgres
+      - DB_PORT=5432
+      - DJANGO_SECRET_KEY=${DJANGO_SECRET_KEY}
+      - DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1
+      - DJANGO_CSRF_TRUSTED_ORIGINS=http://localhost:8000,http://127.0.0.1:8000
+      - MAAS_TENANT_CONFIG={"app_name":"rentalcars","app_title":"RentalCars","company_name":"RentalCars s.r.l.","company_address":"Bari, Corso Cavour 123","company_phone":"+39 080 123 456","vehicle_red":"car_red.svg","vehicle_green":"car_green.svg","carousel_prefix":"rentalcars_"}
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: python manage.py runserver 0.0.0.0:8000
+
+volumes:
+  postgres_data:
+    name: rentalcars_demo_postgres_data

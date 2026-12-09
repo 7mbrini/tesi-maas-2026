@@ -1,0 +1,61 @@
+/* Copyright (c) 2026 Francesco Settembrini */
+
+:root {
+    --rental-green: #10b981;
+    --rental-dark: #374151;
+    --rental-light-bg: #f8fafc;
+}
+
+.hero-minimal {
+    background-color: var(--rental-light-bg);
+    border-bottom: 1px solid #e2e8f0;
+    padding: 8px 0;
+}
+
+.page-title {
+    font-weight: 600;
+    color: var(--rental-dark);
+    font-size: 1.15rem;
+    margin-right: 10px;
+}
+
+.zero-deposit-badge {
+    background-color: var(--rental-dark);
+    color: white;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+}
+
+.policy-text {
+    font-size: 0.88rem;
+    line-height: 1.4;
+    text-align: justify;
+    color: #475569;
+}
+
+.highlight-text { font-weight: 600; color: var(--rental-dark); }
+
+h2 {
+    font-weight: 700;
+    color: var(--rental-dark);
+    font-size: 0.85rem;
+    border-left: 3px solid var(--rental-green);
+    padding-left: 0.6rem;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+}
+
+.policy-card {
+    background-color: #ffffff;
+    padding: 0.85rem 1.1rem;
+    border-radius: 0.6rem;
+    border: 1px solid #f1f5f9;
+    margin-bottom: 1rem;
+}
+
+.content-wrapper {
+    padding-bottom: 3rem;
+}
