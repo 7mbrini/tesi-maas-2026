@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="RentalsApp.RentalFormPage"
+             Title="Vehicle Rental">
+
+    <ContentPage.Background>
+        <!-- Gradiente Teal Sostenibile: profondo, coerente col modulo e senza sfociare nel nero -->
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#0F766E" Offset="0.0" />
+            <GradientStop Color="#042F2E" Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <!-- Usiamo una Grid globale per poter sovrapporre la rotellina a tutto il resto -->
+    <Grid VerticalOptions="Center" HorizontalOptions="Center">
+
+        <Border Stroke="#E2E8F0" 
+                StrokeThickness="1" 
+                BackgroundColor="#FFFFFF" 
+                WidthRequest="360"
+                HorizontalOptions="Center">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="16" />
+            </Border.StrokeShape>
+            <Border.Shadow>
+                <Shadow Brush="#000000" Offset="0,4" Radius="12" Opacity="0.4" />
+            </Border.Shadow>
+
+            <!-- Usiamo i margini esterni sul Grid per creare spazio senza usare il Padding dei Border -->
+            <Grid RowDefinitions="Auto, Auto, Auto, Auto, Auto" RowSpacing="15" Margin="20">
+
+                <!-- Intestazione -->
+                <VerticalStackLayout Grid.Row="0" Spacing="6" HorizontalOptions="Center">
+                    <Label Text="RentalCars Booking" 
+                           FontSize="18" 
+                           FontAttributes="Bold" 
+                           TextColor="#0F766E" 
+                           HorizontalOptions="Center"/>
+                    <BoxView BoxView.Color="#0F766E" HeightRequest="2" WidthRequest="60" HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+
+                <!-- Sezione Info Auto -->
+                <Border Grid.Row="1" BackgroundColor="#F1F5F9" StrokeThickness="0">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="8"/>
+                    </Border.StrokeShape>
+                    <VerticalStackLayout Spacing="4" Margin="10">
+                        <Label x:Name="LblPlate" FontSize="13" TextColor="#1E293B" FontAttributes="Bold"/>
+                        <Label x:Name="LblRate" FontSize="12" TextColor="#475569"/>
+                        <Label x:Name="LblUnlockCost" FontSize="12" TextColor="#475569"/>
+                        <Label x:Name="LblRange" FontSize="12" TextColor="#475569"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Input Durata in Minuti -->
+                <VerticalStackLayout Grid.Row="2" Spacing="4">
+                    <Label Text="Rental Duration (Minutes):" FontAttributes="Bold" TextColor="#334155" FontSize="12"/>
+                    <Entry x:Name="EntMinutes" 
+                           Keyboard="Numeric" 
+                           Text="5" 
+                           MaxLength="5" 
+                           TextColor="#0F766E" 
+                           FontAttributes="Bold"
+                           FontSize="14"
+                           HeightRequest="38"
+                           BackgroundColor="#F8FAFC"/>
+                </VerticalStackLayout>
+
+                <!-- Display Costo Totale -->
+                <Border Grid.Row="3" BackgroundColor="#ECFDF5" Stroke="#A7F3D0" StrokeThickness="1">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="8"/>
+                    </Border.StrokeShape>
+                    <Grid ColumnDefinitions="*, Auto" Margin="10,8">
+                        <Label Grid.Column="0" Text="Total Cost:" FontAttributes="Bold" FontSize="13" TextColor="#065F46" VerticalOptions="Center"/>
+                        <Label Grid.Column="1" x:Name="LblTotalCost" Text="€ 0.00" FontAttributes="Bold" FontSize="16" TextColor="#047857" VerticalOptions="Center"/>
+                    </Grid>
+                </Border>
+
+                <!-- Pulsantiera Operazioni -->
+                <Grid Grid.Row="4" ColumnDefinitions="*, *" ColumnSpacing="12">
+                    <!-- RISOLTO: Aggiunto x:Name="BtnCancel" per evitare l'errore nel codice C# -->
+                    <Button Grid.Column="0" 
+                            x:Name="BtnCancel"
+                            Text="Cancel" 
+                            BackgroundColor="#64748B" 
+                            TextColor="White" 
+                            FontAttributes="Bold"
+                            FontSize="12"
+                            HeightRequest="38"
+                            CornerRadius="8"
+                            Clicked="OnCancelClicked"/>
+                    <Button Grid.Column="1" 
+                            x:Name="BtnConfirm" 
+                            Text="Confirm &amp; Pay" 
+                            BackgroundColor="#0F766E" 
+                            TextColor="White" 
+                            FontAttributes="Bold"
+                            FontSize="12"
+                            HeightRequest="38"
+                            CornerRadius="8"
+                            Clicked="OnConfirmClicked"/>
+                </Grid>
+            </Grid>
+        </Border>
+
+        <!-- Strato di copertura protettivo per l'ActivityIndicator: oscura il form durante il finto pagamento -->
+        <ContentView x:Name="LoadingOverlay"
+                     IsVisible="False"
+                     BackgroundColor="#E6FFFFFF"
+                     HorizontalOptions="Fill"
+                     VerticalOptions="Fill">
+            <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="10">
+                <ActivityIndicator x:Name="AcIndicator" 
+                                   IsRunning="False" 
+                                   Color="#0F766E" 
+                                   Scale="1.5" />
+                <Label Text="Processing Payment..." 
+                       TextColor="#0F766E" 
+                       FontSize="12" 
+                       FontAttributes="Bold" 
+                       HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+        </ContentView>
+    </Grid>
+
+</ContentPage>

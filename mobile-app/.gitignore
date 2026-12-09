@@ -1,0 +1,24 @@
+# .NET / Visual Studio build & user files
+bin/
+obj/
+.vs/
+packages/
+*.user
+*.suo
+*.cache
+*.dll
+*.exe
+*.pdb
+*.apk
+*.aab
+
+# Backup e file temporanei
+*.bak
+*.tmp
+*.log
+
+# Cartelle e file di script (regola generale progetto)
+scripts/
+*.bat
+*.ps1
+*.sh

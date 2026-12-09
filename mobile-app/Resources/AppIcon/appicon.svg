@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Sfondo viola ufficiale .NET MAUI -->
+  <rect width="512" height="512" fill="#512BD4" />
+  
+  <!-- Cerchio inscritto fino al bordo del quadrato -->
+  <circle cx="256" cy="256" r="248" fill="#3B1D9E" stroke="#7B5CE6" stroke-width="10" />
+
+  <!-- Scritta MaaS grande nella metà superiore -->
+  <text x="256" y="255" 
+        font-family="Arial Black, Segoe UI, Arial, sans-serif" 
+        font-size="150" 
+        font-weight="900" 
+        fill="#FFFFFF" 
+        text-anchor="middle">MaaS</text>
+
+  <!-- Sottotitolo MOBILITY ben leggibile nella metà inferiore -->
+  <text x="256" y="340" 
+        font-family="Segoe UI, Arial, Helvetica, sans-serif" 
+        font-size="52" 
+        font-weight="bold" 
+        letter-spacing="5"
+        fill="#E0D7FF" 
+        text-anchor="middle">MOBILITY</text>
+</svg>
