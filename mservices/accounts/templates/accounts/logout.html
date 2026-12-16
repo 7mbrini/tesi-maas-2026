@@ -1,0 +1,32 @@
+﻿{# Copyright (c) 2026 Francesco Settembrini #}
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %} {{TENANT_TITLE}} | Logged Out {% endblock title %}
+
+{% block extra_head %}
+    <link rel="stylesheet" href="{% static 'accounts/css/style.css' %}?v=3">
+{% endblock extra_head %}
+
+{% block content %}
+<div class="container-fluid p-0">
+    <header class="hero-minimal text-center mb-3">
+        <div class="container">
+            <h1 class="page-title mb-0">Logged Out</h1>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="logout-box shadow-sm text-center">
+            <i class="bi bi-check-circle text-success display-5 d-block mb-3"></i>
+            <p class="text-secondary mb-4">You have successfully logged out of your account.</p>
+            <div class="border-top pt-3">
+                <a href="{% url 'login' %}" class="btn-login shadow-sm">Log in again</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+

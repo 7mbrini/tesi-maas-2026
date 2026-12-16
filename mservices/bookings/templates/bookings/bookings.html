@@ -1,0 +1,78 @@
+﻿{# Copyright (c) 2026 Francesco Settembrini #}
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %} {{TENANT_TITLE}} | Bookings {% endblock title %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'bookings/css/style.css' %}">
+{% endblock extra_head %}
+
+{% block content %}
+<div class="container-fluid p-0">
+
+    <header class="hero-minimal mb-0">
+        <div class="container d-flex align-items-center justify-content-between text-start gap-4">
+            <h1 class="page-title mb-0">Bookings History</h1>
+            <p class="header-sub mb-0 d-none d-md-block">
+                Your last bookings. Expand a tile to see details and compute your real street route.
+            </p>
+        </div>
+    </header>
+
+    <div class="row m-0 p-0 main-row-container shadow-sm mb-1 border-bottom">
+
+        <!-- Left Column: Split with vertical Flexbox container -->
+        <div class="col-md-4 p-0 left-col-bg d-flex flex-column h-100">
+
+            <!-- Top Section: Scrollable Content for Accordion Tiles -->
+            <div class="scrollable-content" style="flex-grow: 1; overflow-y: auto;">
+                <h5 class="form-label fw-bold mb-3 text-uppercase text-success text-center"
+                     style="letter-spacing: 1px; padding-top: 15px;">
+                    Active Bookings
+                </h5>
+
+                <input type="hidden" id="current-username" value="{{ user.username }}">
+
+                <!-- Container root for strict single expansion accordion -->
+                <div id="bookings-accordion" class="p-1">
+                    <p class="text-muted small text-center">Loading reservations via API...</p>
+                </div>
+            </div>
+
+            <!-- Bottom Section: Fixed Text Routing Display Panel -->
+            <div id="routing-panel" class="routing-display-panel shadow-sm bg-white p-3 border-top mt-auto">
+                <h6 class="fw-bold text-secondary text-uppercase mb-2" style="font-size: 10px; letter-spacing: 0.5px;">
+                    Route Guidance Instructions
+                </h6>
+                <div id="routing-text" class="small text-dark mb-3 border p-2 bg-light rounded" style="min-height: 70px; line-height: 1.4; font-size: 0.85rem;">
+                    No route calculated yet. Please select an active booking card above
+                     and click "Locate on Map" to retrieve real-time geospatial street directions on the Bari urban graph.
+                </div>
+                <button id="btnBookingsNarrator" class="btn btn-success w-100 py-2 fw-bold btn-sm shadow-sm"
+                     onclick="toggleBookingsNarrator()">
+                    Start Narrator
+                </button>
+            </div>
+
+        </div>
+
+        <!-- Right Column: Leaflet Map -->
+        <div class="col-md-8 p-0 bg-light h-100">
+            <div id="mapId" class="h-100"></div>
+        </div>
+
+    </div>
+</div>
+{% endblock content %}
+
+{% block extra_js %}
+
+<script type="text/javascript">
+    // Inietta a Javascript la variabile d'ambiente del Tenant passata da Django
+    window.currentPersonality = "{{ TENANT_NAME }}";
+</script>
+
+<script src="{% static 'bookings/js/script.js' %}?v=3"></script>
+{% endblock extra_js %}

@@ -1,0 +1,30 @@
+# Cache, Ambienti Virtuali e Segreti
+**/__pycache__/
+*.py[cod]
+*$py.class
+*.so
+venv/
+env/
+.venv/
+.env
+*.env
+
+# Docker Configs
+Dockerfile
+docker-compose*.yml
+.dockerignore
+
+# Dati Locali e Log
+*.sqlite3*
+*.log
+tmp/
+backups/
+
+# IDE e File di Sistema
+.git/
+.gitignore
+.vscode/
+.idea/
+.DS_Store
+*.db
+*.ini

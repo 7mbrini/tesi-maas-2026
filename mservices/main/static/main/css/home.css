@@ -1,0 +1,10 @@
+/* Copyright (c) 2026 Francesco Settembrini */
+
+body, main {
+    background-color: #212529 !important;
+}
+
+/* Rende le scritte del carousel ancora più nitide sullo sfondo scuro */
+.carousel-caption h5 {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+}

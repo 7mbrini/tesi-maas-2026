@@ -1,0 +1,104 @@
+﻿{# Copyright (c) 2026 Francesco Settembrini #}
+
+{% extends 'base.html' %}
+
+{% block title %} {{TENANT_TITLE}} | Payment Success {% endblock title %}
+
+{% block content %}
+<div class="container py-4" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 1.1rem;">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+
+            <div class="text-center mb-4">
+                <div class="display-6 text-success mb-2">
+                    <i class="bi bi-check-circle-fill"></i>
+                </div>
+                <h3 class="fw-bold text-dark mb-2">Payment Successful!</h3>
+                <p class="text-secondary mb-0">Thank you for your purchase.
+                    <br>We have sent rental details to your email address.</p>
+            </div>
+
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4">
+                    {% if is_gogreen %}
+                        <div class="text-center mb-3">
+                            <p class="mb-2 text-secondary"><strong>GoGreen Unified Intermodal Ticket</strong></p>
+                            <div class="p-2 bg-primary text-white rounded shadow-sm d-inline-block px-4 mb-2">
+                                <span class="h4 fw-bold mb-0 d-block" style="letter-spacing: 1px;">{{ token }}</span>
+                            </div>
+                        </div>
+                        <div class="border rounded p-2 bg-light small mb-3">
+                            {% for r in rented_vehicles %}
+                            <div class="d-flex justify-content-between py-1 border-bottom">
+                                <span><strong>{{ r.type }}</strong> [{{ r.license_plate }}]</span>
+                                <span class="fw-bold text-success">Code: {{ r.unlock_code }}</span>
+                            </div>
+                            {% endfor %}
+                            {% for b in bus_tickets %}
+                            <div class="d-flex justify-content-between py-1 border-bottom">
+                                <span><strong>BUS</strong> (Linea {{ b.line }})</span>
+                                <span class="fw-bold text-primary">{{ b.ticket_code }}</span>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <!-- Vehicle Info (Compacted) -->
+                        <div class="text-center mb-3">
+                            <p class="mb-2 text-secondary"><strong>You are allowed to use</strong>
+                                <br>the vehicle with license plate:</p>
+                            <div class="p-2 bg-primary text-white rounded shadow-sm d-inline-block px-4 mb-2">
+                                <span class="h1 fw-bold mb-0 d-block" style="font-weight: 800; letter-spacing: 1px;">{{ license_plate }}</span>
+                            </div>
+                            <p class="text-dark fw-bold mb-0" style="font-size: 0.9rem;">Available for the purchased rental duration.</p>
+                        </div>
+
+                        <hr class="my-3">
+
+                        <div class="text-center mb-2">
+                            <p class="mb-2 text-secondary">To <strong>unlock</strong> the vehicle<br>
+                                enter this <strong class="text-dark">activation code</strong>
+                                <br>on the vehicle keypad:</p>
+                            <div class="p-2 bg-primary text-white rounded shadow-sm d-inline-block px-4 mb-2">
+                                <span class="h1 fw-bold mb-0 d-block" style="font-weight: 800; letter-spacing: 1px;">{{ token }}</span>
+                            </div>
+                        </div>
+                    {% endif %}
+                    <div class="text-center mb-4">
+                        {% if qr_base64 %}
+                        <p class="mt-2 mb-2 text-secondary">
+                            {% if is_gogreen %}Scan this <strong>Unified Master QR Code</strong> on readers{% else %}Or <strong>scan</strong> the QR Code on the reader{% endif %}<br></p>
+                        <div class="p-3 bg-white border border-secondary-subtle rounded shadow-sm d-inline-block px-4">
+                            <img src="data:image/png;base64,{{ qr_base64 }}" alt="QR Code" class="img-fluid" style="max-width: 190px; width: 100%; display: block;">
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="d-grid gap-2 mb-4">
+                        <a href="{% url 'download_ticket_pdf' token=token license_plate=license_plate %}" class="btn btn-success btn-lg fw-bold shadow-sm fs-6 py-2">
+                            <i class="bi bi-file-earmark-pdf-fill"></i> Download PDF Ticket
+                        </a>
+                    </div>
+
+                    <div class="alert alert-warning border-0 p-3 mb-0" style="font-size: 0.9rem; line-height: 1.4;">
+                        <p class="mb-2 text-dark">
+                            <strong><i class="bi bi-exclamation-triangle-fill text-warning"></i> Important:</strong>
+                            This activation code is valid for the next <strong>30 minutes</strong>.
+                        </p>
+                        <p class="mb-0 text-danger" style="font-weight: 700;">
+                            Once this period expires, the rental is considered CANCELLED and is no longer eligible for a refund.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card-footer bg-transparent border-0 text-center pb-3 pt-0">
+                    <p class="text-secondary mb-0" style="font-size: 0.85rem;">
+                        For policies information visit:
+                        <span><a href="{% url 'policies' %}" class="text-decoration-none fw-bold text-primary">://{{ TENANT_NAME }}.com</a></span>
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock content %}

@@ -1,0 +1,33 @@
+# Protezioni VPS
+dashboard/
+
+# Segreti e Ambienti
+.env
+*.env
+
+# Script e Tool Locali
+*.sh
+*.bat
+*.ps1
+exclude.txt
+
+# Artefatti Python e Cache
+**/__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+venv/
+env/
+.venv/
+
+# Dati Locali e Backup
+*.sqlite3*
+backups/
+*.bak
+
+# IDE e File di Sistema
+.git/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

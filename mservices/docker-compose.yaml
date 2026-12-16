@@ -1,0 +1,79 @@
+services:
+  db:
+    image: pgrouting/pgrouting:16-3.4-3.6.1
+    container_name: ${MAAS_TENANT_DB}
+    restart: unless-stopped
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_DB=${DB_NAME:-rentals}
+      - POSTGRES_USER=${DB_USER:-postgres}
+      - POSTGRES_PASSWORD=${DB_PASSWORD:-postgres}
+    ports:
+      - "127.0.0.1:${DB_HOST_PORT}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-postgres} -d ${DB_NAME:-rentals}"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 15s
+    networks:
+      - maas_shared_network
+
+  redis:
+    image: redis:7-alpine
+    container_name: ${MAAS_TENANT_REDIS}
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${REDIS_HOST_PORT}:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    networks:
+      - maas_shared_network
+
+  web:
+    build: .
+    container_name: ${MAAS_TENANT_WEB}
+    restart: unless-stopped
+    volumes:
+      - .:/app
+    ports:
+      - "127.0.0.1:${WEB_HOST_PORT}:8000"
+    environment:
+      - DB_HOST=${MAAS_TENANT_DB}
+      - REDIS_HOST=${MAAS_TENANT_REDIS}
+      - PYTHONUNBUFFERED=1
+      - DB_NAME=${DB_NAME:-rentals}
+      - DB_USER=${DB_USER:-postgres}
+      - DB_PASSWORD=${DB_PASSWORD:-postgres}
+      - DB_PORT=5432
+      - MAAS_TENANT_CONFIG=${MAAS_TENANT_CONFIG}
+      - DJANGO_SECRET_KEY=${DJANGO_SECRET_KEY:-django-insecure-change-me-in-production}
+      - DJANGO_ALLOWED_HOSTS=${DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1}
+      - DJANGO_CSRF_TRUSTED_ORIGINS=${DJANGO_CSRF_TRUSTED_ORIGINS:-http://localhost:8510,http://127.0.0.1:8510,http://localhost:8000}
+      - MAAS_ADMIN_PASS=${MAAS_ADMIN_PASS:-admin}
+      - MAAS_STAFF_PASS=${MAAS_STAFF_PASS:-staff}
+      - MAAS_USER_PASS=${MAAS_USER_PASS:-user}
+      - MAAS_GOGREEN_PASS=${MAAS_GOGREEN_PASS:-gogreen}
+    depends_on:
+      db:
+        condition: service_healthy
+    command: >
+      sh -c "python manage.py shell -c \
+      \"from tools.views import create_test_db; create_test_db()\" \
+      && python manage.py runserver 0.0.0.0:8000"
+    networks:
+      - maas_shared_network
+
+volumes:
+  postgres_data:
+    name: ${MAAS_TENANT_DB}_postgres_data
+
+# Sezione minima aggiunta per agganciare i container alla rete globale dello script
+networks:
+  maas_shared_network:
+    name: ${MAAS_GLOBAL_NETWORK}
+    external: true
