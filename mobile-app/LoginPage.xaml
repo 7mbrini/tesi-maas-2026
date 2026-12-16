@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="RentalsApp.LoginPage"
+             Title="LoginPage">
+
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#0F766E" Offset="0.0" />
+            <GradientStop Color="#042F2E" Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <!-- CORRETTO: Aggiunta un'altra voce "Auto" nelle RowDefinitions per accogliere la riga 5 -->
+    <Grid VerticalOptions="Center" HorizontalOptions="Fill" Margin="30" RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto" RowSpacing="15">
+
+        <!-- Titolo Schermata -->
+        <VerticalStackLayout Grid.Row="0" Spacing="5" HorizontalOptions="Center" Margin="0,0,0,20">
+            <Label Text="Sign in to access" FontSize="22" TextColor="#9CCDCB" HorizontalOptions="Center"/>
+            <BoxView Color="#2DD4BF" HeightRequest="3" WidthRequest="40" HorizontalOptions="Center" Margin="0,5,0,0"/>
+        </VerticalStackLayout>
+
+        <!-- Campo Username -->
+        <VerticalStackLayout Grid.Row="1" Spacing="5">
+            <Label Text="USERNAME" FontSize="11" FontAttributes="Bold" TextColor="#9CCDCB" Margin="5,0"/>
+            <Border StrokeThickness="0" BackgroundColor="#115E59" HeightRequest="45">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="8"/>
+                </Border.StrokeShape>
+                <Entry x:Name="EntUsername" Placeholder="Enter your username" PlaceholderColor="#669996" TextColor="White" Margin="10,0"/>
+            </Border>
+        </VerticalStackLayout>
+
+        <!-- Campo Password con Occhiolino -->
+        <VerticalStackLayout Grid.Row="2" Spacing="5">
+            <Label Text="PASSWORD" FontSize="11" FontAttributes="Bold" TextColor="#9CCDCB" Margin="5,0"/>
+            <Border StrokeThickness="0" BackgroundColor="#115E59" HeightRequest="45">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="8"/>
+                </Border.StrokeShape>
+
+                <!-- Griglia per affiancare casella di testo e occhiolino -->
+                <Grid ColumnDefinitions="*, Auto">
+                    <Entry Grid.Column="0" 
+                           x:Name="EntPassword" 
+                           IsPassword="True" 
+                           Placeholder="Enter your password" 
+                           PlaceholderColor="#669996" 
+                           TextColor="White" 
+                           Margin="10,0"
+                           VerticalOptions="Center"/>
+
+                    <!-- Pulsante Occhiolino trasparente -->
+                    <Button Grid.Column="1"
+                            x:Name="BtnTogglePassword"
+                            Text="👁"
+                            FontSize="16"
+                            TextColor="#9CCDCB"
+                            BackgroundColor="Transparent"
+                            WidthRequest="44"
+                            HeightRequest="45"
+                            Padding="0"
+                            Clicked="OnTogglePasswordClicked"/>
+                </Grid>
+            </Border>
+        </VerticalStackLayout>
+
+        <!-- Pulsante Accedi -->
+        <Button Grid.Row="3"
+                Text="Sign In"
+                BackgroundColor="#2DD4BF"
+                TextColor="#042F2E"
+                FontAttributes="Bold"
+                FontSize="15"
+                HeightRequest="48"
+                CornerRadius="8"
+                Margin="0,15,0,0"
+                Clicked="OnLoginSubmitClicked">
+            <Button.Shadow>
+                <Shadow Brush="#000000" Offset="0,4" Radius="5" Opacity="0.3"/>
+            </Button.Shadow>
+        </Button>
+
+
+        <!-- Pulsante Annulla -->
+        <Button Grid.Row="4"
+                Text="Cancel"
+                BackgroundColor="Transparent"
+                TextColor="White"
+                FontSize="13"
+                HeightRequest="35"
+                Clicked="OnCancelClicked"/>
+
+        <!-- Nota informativa per la creazione dell'account dal Web -->
+        <VerticalStackLayout Grid.Row="5" Spacing="4" HorizontalOptions="Center" Margin="0,15,0,0">
+            <Label Text="Don't have an account?" 
+                   FontSize="12" 
+                   TextColor="#9CCDCB" 
+                   HorizontalOptions="Center" />
+            <Label Text="Create it on RentalCars.com &#10; OR click the button below" 
+                   FontSize="13" 
+                   FontAttributes="Bold" 
+                   TextColor="#2DD4BF" 
+                   HorizontalOptions="Center" />
+
+        <!-- Il nuovo pulsante nativo posizionato sotto la scritta -->
+        <Button Text="Register" 
+                    BackgroundColor="#2DD4BF"
+                    TextColor="#042F2E"
+                    FontAttributes="Bold"
+                    FontSize="13"
+                    HeightRequest="36"
+                    WidthRequest="160"
+                    CornerRadius="6"
+                    Margin="0,5,0,0"
+                    Clicked="OnRegisterNavigationClicked">
+            <Button.Shadow>
+                <Shadow Brush="#000000" Offset="0,2" Radius="3" Opacity="0.2"/>
+            </Button.Shadow>
+        </Button>
+        </VerticalStackLayout>
+
+    </Grid>
+
+
+</ContentPage>

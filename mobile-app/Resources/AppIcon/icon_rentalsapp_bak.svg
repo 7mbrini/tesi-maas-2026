@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Sfondo viola ufficiale .NET MAUI -->
+  <rect width="512" height="512" fill="#512BD4" />
+  
+  <!-- Cerchio centrale viola più scuro per dare profondità dentro la safe-area Android -->
+  <circle cx="256" cy="256" r="175" fill="#3B1D9E" />
+
+  <!-- Scritta MaaS ben centrata -->
+  <text x="256" y="250" 
+        font-family="Segoe UI, Arial, Helvetica, sans-serif" 
+        font-size="96" 
+        font-weight="bold" 
+        fill="#FFFFFF" 
+        text-anchor="middle" 
+        dominant-baseline="middle">MaaS</text>
+
+  <!-- Sottotitolo -->
+  <text x="256" y="315" 
+        font-family="Segoe UI, Arial, Helvetica, sans-serif" 
+        font-size="34" 
+        font-weight="600" 
+        letter-spacing="4"
+        fill="#E0D7FF" 
+        text-anchor="middle" 
+        dominant-baseline="middle">MOBILITY</text>
+</svg>

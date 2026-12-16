@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="RentalsApp.MainPage">
+
+
+    <AbsoluteLayout HorizontalOptions="Fill" VerticalOptions="Fill">
+
+        <!-- 1. Mappa Mapsui sullo sfondo -->
+        <Grid x:Name="GridMap" 
+              AbsoluteLayout.LayoutBounds="0, 0, 1, 1"
+              AbsoluteLayout.LayoutFlags="All" />
+
+        <!-- CONTENITORE UNICO PER ENTRAMBE LE RIGHE DI PULSANTI -->
+        <VerticalStackLayout Spacing="10"
+                             AbsoluteLayout.LayoutBounds="0.5, 0.02, Autosize, Autosize"
+                             AbsoluteLayout.LayoutFlags="PositionProportional">
+
+            <!-- 2. Gruppo Pulsanti Principali (RIGA 1) -->
+            <HorizontalStackLayout Spacing="10">
+
+                <!-- Pulsante 1: Login -->
+                <Button x:Name="BtnLogin"
+                        Text="Login"
+                        WidthRequest="75"
+                        HeightRequest="48"
+                        CornerRadius="10"
+                        BackgroundColor="#0F766E"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        FontSize="14"
+                        Padding="0"
+                        ToolTipProperties.Text="Sign in to Rentals">
+                    <Button.Shadow>
+                        <Shadow Brush="#000000" Offset="0,4" Radius="5" Opacity="0.25" />
+                    </Button.Shadow>
+                </Button>
+
+                <!-- Pulsante 2: Bookings History -->
+                <Button x:Name="BtnHistory"
+                        Text="Bookings&#10;History"
+                        WidthRequest="75"
+                        HeightRequest="48"
+                        CornerRadius="10"
+                        BackgroundColor="#0F766E"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        FontSize="11"
+                        LineBreakMode="WordWrap"
+                        Padding="0"
+                        ToolTipProperties.Text="View booking history">
+                    <Button.Shadow>
+                        <Shadow Brush="#000000" Offset="0,4" Radius="5" Opacity="0.25" />
+                    </Button.Shadow>
+                </Button>
+
+                <!-- Pulsante 3: Reset View -->
+                <Button x:Name="BtnResetView"
+                        Text="Reset&#10;View"
+                        WidthRequest="75"
+                        HeightRequest="48"
+                        CornerRadius="10"
+                        BackgroundColor="#0F766E"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        FontSize="12"
+                        LineBreakMode="WordWrap"
+                        Padding="0"
+                        ToolTipProperties.Text="Center map on GPS location">
+                    <Button.Shadow>
+                        <Shadow Brush="#000000" Offset="0,4" Radius="5" Opacity="0.25" />
+                    </Button.Shadow>
+                </Button>
+
+                <!-- Pulsante 4: Help -->
+                <Button x:Name="BtnHelp"
+                        Text="Help"
+                        WidthRequest="75"
+                        HeightRequest="48"
+                        CornerRadius="10"
+                        BackgroundColor="#0F766E"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        FontSize="15"
+                        Padding="0"
+                        ToolTipProperties.Text="View user guide">
+                    <Button.Shadow>
+                        <Shadow Brush="#000000" Offset="0,4" Radius="5" Opacity="0.25" />
+                    </Button.Shadow>
+                </Button>
+
+            </HorizontalStackLayout>
+            <!-- 2.5 Gruppo Pulsanti Contestuali (RIGA 2 - Allineati e distanziati con Spacing) -->
+            <HorizontalStackLayout x:Name="PanelVehicleContext"
+                                   Spacing="10"
+                                   IsVisible="False">
+
+                <!-- Pulsante Contestuale 1: Route Details -->
+                <Button x:Name="BtnRouteDetails"
+                        Text="Route&#10;Details"
+                        LineBreakMode="WordWrap"
+                        WidthRequest="75"
+                        HeightRequest="45"
+                        CornerRadius="10"
+                        BackgroundColor="#E67E22"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        FontSize="12"
+                        Padding="0"
+                        ToolTipProperties.Text="Listen to routing instructions" />
+
+                <!-- Pulsante Contestuale 2: Dettagli Veicolo -->
+                <Button x:Name="BtnContextDetails"
+                        Text="Vehicle&#10;Details"
+                        LineBreakMode="WordWrap"
+                        WidthRequest="75"
+                        HeightRequest="45"
+                        CornerRadius="10"
+                        BackgroundColor="#2980B9"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        FontSize="12"
+                        Padding="0"
+                        ToolTipProperties.Text="Show vehicle details" />
+
+                <!-- Pulsante Contestuale 3: Noleggio -->
+                <Button x:Name="BtnContextRent"
+                        Text="Rent&#10;Vehicle"
+                        LineBreakMode="WordWrap"
+                        IsVisible="False"
+                        WidthRequest="75"
+                        HeightRequest="45"
+                        CornerRadius="10"
+                        BackgroundColor="#27AE60"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        FontSize="12"
+                        Padding="0"
+                        ToolTipProperties.Text="Book this vehicle" />
+
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+
+        <!-- 2.8 Form Navigazione Testuale ad Alto Contrasto -->
+        <Border x:Name="PanelNavigationText"
+                IsVisible="False"
+                BackgroundColor="#FFC107"
+                Opacity="0.95"
+                StrokeThickness="0"
+                Padding="15,10"
+                AbsoluteLayout.LayoutBounds="0.5, 0.80, 0.94, Autosize"
+                AbsoluteLayout.LayoutFlags="XProportional, YProportional, WidthProportional">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="12" />
+            </Border.StrokeShape>
+
+            <ScrollView Orientation="Vertical" 
+                        MaximumHeightRequest="120" 
+                        VerticalScrollBarVisibility="Always">
+                <Label x:Name="LblNavigationStep"
+                       Text="..."
+                       TextColor="#1A252F"
+                       FontSize="13"
+                       FontAttributes="Bold"
+                       HorizontalTextAlignment="Center"
+                       VerticalOptions="Center"
+                       HorizontalOptions="Fill" />
+            </ScrollView>
+        </Border>
+
+        <!-- 3. Pannello Filtri fluttuante espanso proporzionalmente al 98% -->
+        <Border BackgroundColor="White"
+                Stroke="#BDC3C7"
+                StrokeThickness="1"
+                Padding="10,6"
+                AbsoluteLayout.LayoutBounds="0.5, 0.98, 0.98, Autosize"
+                AbsoluteLayout.LayoutFlags="XProportional, YProportional, WidthProportional">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="20" />
+            </Border.StrokeShape>
+
+            <Grid ColumnDefinitions="*, *, *" RowDefinitions="Auto, Auto" ColumnSpacing="10" RowSpacing="2">
+                <Label Grid.Row="0" Grid.Column="0" Text="Range" HorizontalOptions="Center" TextColor="#2C3E50" FontAttributes="Bold" FontSize="12"/>
+                <Picker Grid.Row="1" Grid.Column="0" x:Name="PkrRadius" HorizontalOptions="Fill" TextColor="#2C3E50" FontSize="13">
+                    <Picker.ItemsSource>
+                        <x:Array Type="{x:Type x:String}">
+                            <x:String>no limits</x:String>
+                            <x:String>100 m</x:String>
+                            <x:String>250 m</x:String>
+                            <x:String>500 m</x:String>
+                            <x:String>750 m</x:String>
+                            <x:String>1000 m</x:String>
+                            <x:String>1500 m</x:String>
+                        </x:Array>
+                    </Picker.ItemsSource>
+                </Picker>
+
+                <Label Grid.Row="0" Grid.Column="1" Text="Seats" HorizontalOptions="Center" TextColor="#2C3E50" FontAttributes="Bold" FontSize="12"/>
+                <Picker Grid.Row="1" Grid.Column="1" x:Name="PkrSeats" HorizontalOptions="Fill" TextColor="#2C3E50" FontSize="13">
+                    <Picker.ItemsSource>
+                        <x:Array Type="{x:Type x:String}">
+                            <x:String>any</x:String>
+                            <x:String>2</x:String>
+                            <x:String>4</x:String>
+                            <x:String>5</x:String>
+                            <x:String>6</x:String>
+                        </x:Array>
+                    </Picker.ItemsSource>
+                </Picker>
+
+                <Label Grid.Row="0" Grid.Column="2" Text="Doors" HorizontalOptions="Center" TextColor="#2C3E50" FontAttributes="Bold" FontSize="12"/>
+                <Picker Grid.Row="1" Grid.Column="2" x:Name="PkrDoors" HorizontalOptions="Fill" TextColor="#2C3E50" FontSize="13">
+                    <Picker.ItemsSource>
+                        <x:Array Type="{x:Type x:String}">
+                            <x:String>any</x:String>
+                            <x:String>3</x:String>
+                            <x:String>5</x:String>
+                        </x:Array>
+                    </Picker.ItemsSource>
+                </Picker>
+            </Grid>
+        </Border>
+
+    </AbsoluteLayout>
+</ContentPage>

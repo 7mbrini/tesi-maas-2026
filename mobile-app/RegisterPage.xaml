@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="RentalsApp.RegisterPage"
+             Title="RegisterPage">
+
+    <!-- ================================================================= -->
+    <!-- PALETTE CROMATICA CENTRALIZZATA: SALVIA/MENTA LUMINOSO PASTELLO   -->
+    <!-- ================================================================= -->
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <Color x:Key="GradientStartColor">#4D7C71</Color>
+            <Color x:Key="GradientEndColor">#284E45</Color>
+
+            <Color x:Key="BorderBackgroundColor">#1F443C</Color>
+            <Color x:Key="PlaceholderColor">#8EAEA7</Color>
+            <Color x:Key="TextColor">#FFFFFF</Color>
+
+            <Color x:Key="LabelHighlightColor">#CCE3DE</Color>
+            <Color x:Key="AccentColor">#4ADE80</Color>
+
+            <Color x:Key="ButtonTextColor">#0F2D26</Color>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="{StaticResource GradientStartColor}" Offset="0.0" />
+            <GradientStop Color="{StaticResource GradientEndColor}" Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <Grid VerticalOptions="Center" HorizontalOptions="Fill" Margin="30" RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto, Auto" RowSpacing="15">
+
+        <!-- Titolo Schermata (Row 0) -->
+        <VerticalStackLayout Grid.Row="0" Spacing="5" HorizontalOptions="Center" Margin="0,0,0,15">
+            <Label Text="New MaaS Account" FontSize="26" FontAttributes="Bold" TextColor="{StaticResource TextColor}" HorizontalOptions="Center"/>
+            <Label Text="Sign up to join the network" FontSize="13" TextColor="{StaticResource LabelHighlightColor}" HorizontalOptions="Center"/>
+            <BoxView Color="{StaticResource AccentColor}" HeightRequest="3" WidthRequest="40" HorizontalOptions="Center" Margin="0,5,0,0"/>
+        </VerticalStackLayout>
+
+        <!-- Campo Username (Row 1) -->
+        <VerticalStackLayout Grid.Row="1" Spacing="5">
+            <Label Text="USERNAME" FontSize="11" FontAttributes="Bold" TextColor="{StaticResource LabelHighlightColor}" Margin="5,0"/>
+            <Border StrokeThickness="0" BackgroundColor="{StaticResource BorderBackgroundColor}" HeightRequest="45">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="8"/>
+                </Border.StrokeShape>
+                <!-- Intercettiamo il cambio testo per forzare il minuscolo in tempo reale -->
+                <Entry x:Name="EntNewUsername" 
+                       Placeholder="Choose a username" 
+                       PlaceholderColor="{StaticResource PlaceholderColor}" 
+                       TextColor="{StaticResource TextColor}" 
+                       TextChanged="OnTextChangedToLower"
+                       Margin="10,0"/>
+            </Border>
+        </VerticalStackLayout>
+
+        <!-- Campo Email (Row 2) -->
+        <VerticalStackLayout Grid.Row="2" Spacing="5">
+            <Label Text="EMAIL ADDRESS" FontSize="11" FontAttributes="Bold" TextColor="{StaticResource LabelHighlightColor}" Margin="5,0"/>
+            <Border StrokeThickness="0" BackgroundColor="{StaticResource BorderBackgroundColor}" HeightRequest="45">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="8"/>
+                </Border.StrokeShape>
+                <!-- Anche l'email viene controllata dallo stesso evento -->
+                <Entry x:Name="EntNewEmail" 
+                       Placeholder="Enter your email" 
+                       Keyboard="Email" 
+                       PlaceholderColor="{StaticResource PlaceholderColor}" 
+                       TextColor="{StaticResource TextColor}" 
+                       TextChanged="OnTextChangedToLower"
+                       Margin="10,0"/>
+            </Border>
+        </VerticalStackLayout>
+
+        <!-- Campo Password con Occhiolino (Row 3) -->
+        <VerticalStackLayout Grid.Row="3" Spacing="5">
+            <Label Text="PASSWORD" FontSize="11" FontAttributes="Bold" TextColor="{StaticResource LabelHighlightColor}" Margin="5,0"/>
+            <Border StrokeThickness="0" BackgroundColor="{StaticResource BorderBackgroundColor}" HeightRequest="45">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="8"/>
+                </Border.StrokeShape>
+                <Grid ColumnDefinitions="*, Auto">
+                    <Entry Grid.Column="0" 
+                           x:Name="EntNewPassword" 
+                           IsPassword="True" 
+                           Placeholder="Enter your password" 
+                           PlaceholderColor="{StaticResource PlaceholderColor}" 
+                           TextColor="{StaticResource TextColor}" 
+                           Margin="10,0"
+                           VerticalOptions="Center"/>
+                    <Button Grid.Column="1"
+                            x:Name="BtnToggleNewPassword"
+                            Text="👁"
+                            FontSize="16"
+                            TextColor="{StaticResource LabelHighlightColor}"
+                            BackgroundColor="Transparent"
+                            WidthRequest="44"
+                            HeightRequest="45"
+                            Padding="0"
+                            Clicked="OnToggleNewPasswordClicked"/>
+                </Grid>
+            </Border>
+        </VerticalStackLayout>
+
+        <!-- Campo Convalida Password con Occhiolino (Row 4) -->
+        <VerticalStackLayout Grid.Row="4" Spacing="5">
+            <Label Text="CONFIRM PASSWORD" FontSize="11" FontAttributes="Bold" TextColor="{StaticResource LabelHighlightColor}" Margin="5,0"/>
+            <Border StrokeThickness="0" BackgroundColor="{StaticResource BorderBackgroundColor}" HeightRequest="45">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="8"/>
+                </Border.StrokeShape>
+                <Grid ColumnDefinitions="*, Auto">
+                    <Entry Grid.Column="0" 
+                           x:Name="EntConfirmPassword" 
+                           IsPassword="True" 
+                           Placeholder="Repeat your password" 
+                           PlaceholderColor="{StaticResource PlaceholderColor}" 
+                           TextColor="{StaticResource TextColor}" 
+                           Margin="10,0"
+                           VerticalOptions="Center"/>
+                    <Button Grid.Column="1"
+                            x:Name="BtnToggleConfirmPassword"
+                            Text="👁"
+                            FontSize="16"
+                            TextColor="{StaticResource LabelHighlightColor}"
+                            BackgroundColor="Transparent"
+                            WidthRequest="44"
+                            HeightRequest="45"
+                            Padding="0"
+                            Clicked="OnToggleConfirmPasswordClicked"/>
+                </Grid>
+            </Border>
+        </VerticalStackLayout>
+
+        <!-- Pulsante Registrati (Row 5) -->
+        <Button Grid.Row="5"
+                x:Name="BtnRegisterSubmit"
+                Text="Register Now"
+                BackgroundColor="{StaticResource AccentColor}"
+                TextColor="{StaticResource ButtonTextColor}"
+                FontAttributes="Bold"
+                FontSize="15"
+                HeightRequest="48"
+                CornerRadius="8"
+                Margin="0,10,0,0"
+                Clicked="OnRegisterSubmitClicked">
+            <Button.Shadow>
+                <Shadow Brush="#000000" Offset="0,4" Radius="5" Opacity="0.3"/>
+            </Button.Shadow>
+        </Button>
+
+        <!-- Pulsante Annulla/Torna indietro (Row 6) -->
+        <Button Grid.Row="6"
+                Text="Back to Sign In"
+                BackgroundColor="Transparent"
+                TextColor="{StaticResource TextColor}"
+                FontSize="13"
+                HeightRequest="35"
+                Clicked="OnBackClicked"/>
+    </Grid>
+
+</ContentPage>
