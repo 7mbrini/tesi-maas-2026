@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>TFormMaas</class>
+ <widget class="QWidget" name="TFormMaas">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>400</width>
+    <height>320</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>MAAS Routing</string>
+  </property>
+  <widget class="QGroupBox" name="groupBox">
+   <property name="geometry">
+    <rect>
+     <x>16</x>
+     <y>112</y>
+     <width>361</width>
+     <height>57</height>
+    </rect>
+   </property>
+   <property name="title">
+    <string> Mobility </string>
+   </property>
+   <widget class="QCheckBox" name="checkBox_Car">
+    <property name="geometry">
+     <rect>
+      <x>104</x>
+      <y>24</y>
+      <width>57</width>
+      <height>20</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Car</string>
+    </property>
+   </widget>
+   <widget class="QCheckBox" name="checkBox_Scooter">
+    <property name="geometry">
+     <rect>
+      <x>272</x>
+      <y>24</y>
+      <width>81</width>
+      <height>20</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Scooter</string>
+    </property>
+   </widget>
+   <widget class="QCheckBox" name="checkBox_Bus">
+    <property name="geometry">
+     <rect>
+      <x>16</x>
+      <y>24</y>
+      <width>57</width>
+      <height>20</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Bus</string>
+    </property>
+   </widget>
+   <widget class="QCheckBox" name="checkBox_Bike">
+    <property name="geometry">
+     <rect>
+      <x>192</x>
+      <y>24</y>
+      <width>49</width>
+      <height>20</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Bike</string>
+    </property>
+   </widget>
+  </widget>
+  <widget class="QGroupBox" name="groupBox_Scenery">
+   <property name="geometry">
+    <rect>
+     <x>16</x>
+     <y>48</y>
+     <width>361</width>
+     <height>57</height>
+    </rect>
+   </property>
+   <property name="title">
+    <string> Scenery </string>
+   </property>
+   <widget class="QCheckBox" name="checkBox_BusLines">
+    <property name="geometry">
+     <rect>
+      <x>184</x>
+      <y>24</y>
+      <width>81</width>
+      <height>20</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Bus Lines</string>
+    </property>
+   </widget>
+   <widget class="QCheckBox" name="checkBox_Ways">
+    <property name="geometry">
+     <rect>
+      <x>112</x>
+      <y>24</y>
+      <width>57</width>
+      <height>20</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Ways</string>
+    </property>
+   </widget>
+   <widget class="QCheckBox" name="checkBox_Endpoints">
+    <property name="geometry">
+     <rect>
+      <x>16</x>
+      <y>24</y>
+      <width>97</width>
+      <height>20</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Endpoints</string>
+    </property>
+   </widget>
+   <widget class="QCheckBox" name="checkBox_Labels">
+    <property name="geometry">
+     <rect>
+      <x>272</x>
+      <y>24</y>
+      <width>73</width>
+      <height>20</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Labels</string>
+    </property>
+   </widget>
+  </widget>
+  <widget class="QComboBox" name="comboBox_SceneryPresets">
+   <property name="geometry">
+    <rect>
+     <x>88</x>
+     <y>16</y>
+     <width>289</width>
+     <height>22</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QLabel" name="label">
+   <property name="geometry">
+    <rect>
+     <x>32</x>
+     <y>16</y>
+     <width>49</width>
+     <height>16</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Presets :</string>
+   </property>
+  </widget>
+  <widget class="QGroupBox" name="groupBox_3">
+   <property name="geometry">
+    <rect>
+     <x>16</x>
+     <y>176</y>
+     <width>361</width>
+     <height>137</height>
+    </rect>
+   </property>
+   <property name="title">
+    <string> Spatial Queries</string>
+   </property>
+   <widget class="QPushButton" name="pushButton_FindNearestBusStop">
+    <property name="enabled">
+     <bool>false</bool>
+    </property>
+    <property name="geometry">
+     <rect>
+      <x>16</x>
+      <y>24</y>
+      <width>160</width>
+      <height>28</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Find Nearest Bus Stop</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="pushButton_FindNearestCar">
+    <property name="enabled">
+     <bool>false</bool>
+    </property>
+    <property name="geometry">
+     <rect>
+      <x>184</x>
+      <y>24</y>
+      <width>160</width>
+      <height>28</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Find Nearest Car</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="pushButton_FindNearestBike">
+    <property name="enabled">
+     <bool>false</bool>
+    </property>
+    <property name="geometry">
+     <rect>
+      <x>16</x>
+      <y>56</y>
+      <width>160</width>
+      <height>28</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Find Nearest Bike</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="pushButton_FindNearestScooter">
+    <property name="enabled">
+     <bool>false</bool>
+    </property>
+    <property name="geometry">
+     <rect>
+      <x>184</x>
+      <y>56</y>
+      <width>160</width>
+      <height>28</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Find Nearest Scooter</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="pushButton_FindRoute">
+    <property name="geometry">
+     <rect>
+      <x>16</x>
+      <y>96</y>
+      <width>160</width>
+      <height>28</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Find Route</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="pushButton_Reset">
+    <property name="geometry">
+     <rect>
+      <x>184</x>
+      <y>96</y>
+      <width>160</width>
+      <height>28</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Reset</string>
+    </property>
+   </widget>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

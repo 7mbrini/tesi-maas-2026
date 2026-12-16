@@ -1,0 +1,30 @@
+# Visual Studio & CMake
+.vs/
+out/
+build/
+cmake-build-*/
+CMakeUserPresets.json
+
+# Compilati C++ & Qt
+*.obj
+*.o
+*.exe
+*.dll
+*.lib
+*.pdb
+*.ilk
+*.exp
+moc_*.cpp
+ui_*.h
+qrc_*.cpp
+
+# Backup e temporanei
+*.bak
+*.tmp
+*.log
+
+# Cartelle e file di script
+scripts/
+*.bat
+*.ps1
+*.sh
